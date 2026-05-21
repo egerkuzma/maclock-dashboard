@@ -1,0 +1,45 @@
+# maclock-dashboard config
+# Copy to config.yaml and edit.
+
+# How to deliver the rendered image to the Pi.
+# Generates image on this machine, scp's to the Pi.
+# Set up passwordless SSH first (ssh-copy-id).
+push:
+  pi_host: pi@192.168.1.100
+  # remote_tmp:   /home/pi/.dashboard.png.tmp
+  # remote_final: /home/pi/dashboard.png
+  # ssh_key: ~/.ssh/id_ed25519
+
+# Widgets shown top-to-bottom. They divide the 480px height evenly,
+# so 2-3 widgets give nicely sized blocks. With 4+ widgets value text
+# starts to overflow — adjust font sizes in pi_dashboard.py if you need
+# more.
+widgets:
+  - type: clock
+    config:
+      format: "%H:%M"
+      subtitle_format: "%A, %d %B"
+
+  - type: weather
+    label: WEATHER
+    config:
+      latitude: 52.5170
+      longitude: 13.3889
+      units: celsius
+      location_name: Berlin
+
+  - type: ping
+    label: VPN PING
+    config:
+      host: 1.1.1.1
+      count: 5
+      warn_ms: 100
+      bad_ms: 250
+
+  # uncomment for a Bitcoin price block via coingecko (no key needed)
+  # - type: http_json
+  #   label: BTC
+  #   config:
+  #     url: https://api.coingecko.com/api/v3/simple/price?ids=bitcoin&vs_currencies=usd
+  #     field: bitcoin.usd
+  #     prefix: "$"

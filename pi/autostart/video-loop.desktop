@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=Maclock Video Loop
+Comment=Play videos from ~/videos/ in a loop on boot
+Exec=/usr/local/bin/play-video.sh
+X-GNOME-Autostart-enabled=true

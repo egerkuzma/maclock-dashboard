@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=Maclock Dashboard
+Comment=Display dashboard image fullscreen on boot
+Exec=/usr/local/bin/dashboard-viewer.sh
+X-GNOME-Autostart-enabled=true
